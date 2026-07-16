@@ -11,11 +11,14 @@ const path = "entries.json"
 // raffleEntry is the struct we unmarshal raffle entries into
 type raffleEntry struct {
 	// TODO: Fill in definition
+	ID   string;   `json: "id"`
+	Name string ;  `json: "name"`
 }
 
 // importData reads the raffle entries from file and creates the entries slice.
 func importData() []raffleEntry {
-	panic("NOT IMPLEMENTED")
+	file, err := os.open("entries.json")
+	json.
 }
 
 // getWinner returns a random winner from a slice of raffle entries.

@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"strings"
 	"time"
 )
 
@@ -16,7 +17,17 @@ func print(msg string) {
 // slowDown takes the given string and repeats its characters
 // according to their index in the string.
 func slowDown(msg string) {
-	panic("NOT IMPLEMENTED")
+	slowedString := ""
+	words := strings.Split(msg, " ")
+	for _, word := range words {
+		slowWord := ""
+		for i, cha := range word {
+			slowWord += strings.Repeat(string(cha), i+1)
+		}
+		slowedString += " " + slowWord
+	}
+
+	print(slowedString)
 }
 
 func main() {
