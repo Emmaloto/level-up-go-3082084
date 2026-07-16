@@ -1,8 +1,10 @@
 package main
 
 import (
+	"encoding/json"
 	"log"
 	"math/rand"
+	"os"
 	"time"
 )
 
@@ -10,15 +12,25 @@ const path = "entries.json"
 
 // raffleEntry is the struct we unmarshal raffle entries into
 type raffleEntry struct {
-	// TODO: Fill in definition
-	ID   string;   `json: "id"`
-	Name string ;  `json: "name"`
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 // importData reads the raffle entries from file and creates the entries slice.
 func importData() []raffleEntry {
-	file, err := os.open("entries.json")
-	json.
+	file, err := os.Open(path)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer file.Close()
+
+	var entries []raffleEntry
+	err = json.NewDecoder(file).Decode(&entries)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	return entries
 }
 
 // getWinner returns a random winner from a slice of raffle entries.
